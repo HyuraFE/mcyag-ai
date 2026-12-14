@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  /* Surface & Chat Area (Light Mode) */
+  --bg-page: #fbf9f4;         /* Krem kertas hangat, tidak silau */
+  --bg-sidebar: #f4f1e8;      /* Krem sedikit lebih gelap untuk navigasi */
+  --bg-bubble-ai: #ffffff;    /* Bubble jawaban asisten */
+  --bg-bubble-user: #eeecff;  /* Bubble pesan user (ungu pastel lembut) */
+  --bg-code: #18162b;         /* Blok kode kontras tinggi */
+  --border-subtle: #e5e1d6;   /* Garis pemisah halus area baca */
+
+  /* Sakuga VFX Core Tokens */
+  --sk-card: #ffffff;
+  --sk-ink: #1d1a4a;          /* Tinta indigo gelap (kontras AA+) */
+  --sk-dim: #58547d;          /* Teks sekunder / timestamp (kontras AA >= 4.5:1) */
+  --sk-soft: #c7c3ff;         /* Warna hard shadow pastel */
+  --sk-pri: #645be8;          /* Warna aksi utama (kontras AA >= 4.5:1 dengan --sk-on-pri) */
+  --sk-pri-ink: #1d1a4a;      /* Teks di atas elemen primary soft */
+  --sk-on-pri: #ffffff;       /* Teks di atas tombol primary solid */
+  --sk-acc: #ff5fa8;          /* Aksen highlight (like, active, wedges) */
+  --sk-track: #d9d6ec;        /* Track switch / slider */
+  --sk-fill: var(--sk-acc);   /* Isi aktif progress / checkbox */
+  --sk-tick: var(--sk-ink);   /* Warna centang / indikator */
+
+  /* Geometry & Borders (Dihaluskan untuk UI Chat) */
+  --sk-r: 14px;
+  --sk-bw: 2.2px;
+  --sk-sh: 3px 4px 0 var(--sk-soft);
+  --sk-btn-sh: var(--sk-sh);
+  --sk-btn-line: var(--sk-ink);
+  --sk-alt-sh: var(--sk-sh);
+  --sk-alt-line: var(--sk-ink);
+}
+
+@theme inline {
+  --font-sans: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-bg-page: var(--bg-page);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-bg-bubble-ai: var(--bg-bubble-ai);
+  --color-bg-bubble-user: var(--bg-bubble-user);
+  --color-bg-code: var(--bg-code);
+  --color-border-subtle: var(--border-subtle);
+
+  --color-sk-card: var(--sk-card);
+  --color-sk-ink: var(--sk-ink);
+  --color-sk-dim: var(--sk-dim);
+  --color-sk-soft: var(--sk-soft);
+  --color-sk-pri: var(--sk-pri);
+  --color-sk-pri-ink: var(--sk-pri-ink);
+  --color-sk-on-pri: var(--sk-on-pri);
+  --color-sk-acc: var(--sk-acc);
+  --color-sk-track: var(--sk-track);
+  --color-sk-fill: var(--sk-fill);
+  --color-sk-tick: var(--sk-tick);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--sk-ink);
+    font-family: var(--font-plus-jakarta-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-family: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid var(--sk-acc);
+    outline-offset: 2px;
+  }
+}
